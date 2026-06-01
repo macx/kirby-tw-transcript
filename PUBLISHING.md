@@ -6,15 +6,20 @@ This plugin is prepared as a beta Kirby plugin that can be consumed either direc
 
 - Composer package: `macx/kirby-tw-transcript`
 - Kirby plugin name: `tw/transcript`
-- Current beta branch alias: `0.9.x-dev`
+
+## Installation Targets
+
+- Stable release: `composer require macx/kirby-tw-transcript`
+- Latest beta: `composer require macx/kirby-tw-transcript:"@beta"`
+- Specific beta: `composer require macx/kirby-tw-transcript:"0.10.0-beta.1"`
 
 ## Current Distribution Path
 
-Use the GitHub repository as the source of truth until Packagist is enabled.
+Use tagged releases as the source of truth. During beta, Composer can consume the repository directly via VCS.
 
 ```bash
 composer config repositories.kirby-tw-transcript vcs https://github.com/macx/kirby-tw-transcript
-composer require macx/kirby-tw-transcript:"0.9.x-dev"
+composer require macx/kirby-tw-transcript:"@beta"
 ```
 
 ## Planned Public Release Path
@@ -31,7 +36,8 @@ When the beta is stable enough:
 ## Release Rules
 
 - Do not release the website before the plugin tag exists.
-- Keep beta changes on the `0.9.x-dev` line until the first stable 1.0.0 release.
+- Publish beta builds as proper tags such as `0.10.0-beta.1`.
+- Let stable releases and beta releases be resolved from tags instead of branch aliases.
 - Use the changelog as the human-readable source for what changed between tags.
 
 ## Website Integration

@@ -4,6 +4,11 @@ All notable changes to the Tw Podcast Transcript plugin will be documented in th
 
 ## [Unreleased]
 
+### Added
+
+- Support for ElevenLabs JSON transcript imports using segments/start_time/speaker/text.
+- Support for ElevenLabs TXT transcript imports using timestamp ranges and inline speaker names.
+
 ### Changed
 
 - Prepared the plugin for Composer distribution with beta release metadata.
