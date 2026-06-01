@@ -9,11 +9,6 @@ fields:
   intro:
     type: textarea
     label: tw.transcript.block.field.intro
-  repeatSpeakerPerSegment:
-    type: toggle
-    label: tw.transcript.block.field.repeatSpeaker
-    default: false
-    width: 1/2
   initialState:
     type: toggle
     label: tw.transcript.block.field.initialState
@@ -21,6 +16,11 @@ fields:
     text:
       - tw.transcript.block.field.initialState.closed
       - tw.transcript.block.field.initialState.open
+    width: 1/2
+  hideRepeatedSpeakersUntilChange:
+    type: toggle
+    label: tw.transcript.block.field.repeatSpeaker
+    default: false
     width: 1/2
   segments:
     type: structure

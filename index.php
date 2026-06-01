@@ -24,6 +24,7 @@ Kirby::plugin('tw/transcript', [
 
   'panel' => [
     'js' => 'index.js',
+    'css' => 'index.css',
   ],
 
   'api' => require __DIR__ . '/extensions/api.php',
@@ -34,6 +35,7 @@ Kirby::plugin('tw/transcript', [
 
   'options' => [
     'maxUploadSize' => 5 * 1024 * 1024, // 5MB for transcript files
+    'searchRoots' => [],
     'timestampMode' => 'normalize', // 'normalize' or 'strict'
   ],
 

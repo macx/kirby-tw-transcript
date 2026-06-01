@@ -53,8 +53,7 @@
       }
 
       .wrapper {
-        padding: 0 var(--tw-transcript-spacing-gap) var(--tw-transcript-spacing-gap)
-          var(--tw-transcript-spacing-gap);
+        padding: 0 var(--tw-transcript-spacing-gap) var(--tw-transcript-spacing-gap) var(--tw-transcript-spacing-gap);
       }
 
       h2 {
@@ -151,8 +150,7 @@
 
         appearance: none;
         background: color-mix(in srgb, var(--tw-transcript-accent) 10%, transparent);
-        border: 1px solid
-          color-mix(in srgb, var(--tw-transcript-accent) 35%, var(--tw-transcript-border-color));
+        border: 1px solid color-mix(in srgb, var(--tw-transcript-accent) 35%, var(--tw-transcript-border-color));
         border-radius: 999px;
         padding-block: 0.2rem;
         padding-inline: 0.52rem 0.72rem;
@@ -225,11 +223,7 @@
 
         &[data-player-pending='1'] {
           border-style: dashed;
-          color: color-mix(
-            in srgb,
-            var(--tw-transcript-accent) 78%,
-            var(--tw-transcript-text-muted)
-          );
+          color: color-mix(in srgb, var(--tw-transcript-accent) 78%, var(--tw-transcript-text-muted));
           opacity: 0.7;
         }
 

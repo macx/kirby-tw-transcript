@@ -3,7 +3,9 @@
 $headline = trim((string) $block->headline()->value());
 $intro = trim((string) $block->intro()->value());
 $segments = $block->segments()->toStructure();
-$repeatSpeakerPerSegment = $block->repeatSpeakerPerSegment()->toBool();
+$hideRepeatedSpeakersUntilChange = $block->hideRepeatedSpeakersUntilChange()->isNotEmpty()
+  ? $block->hideRepeatedSpeakersUntilChange()->toBool()
+  : $block->repeatSpeakerPerSegment()->toBool();
 $isOpen = $block->initialState()->toBool();
 
 if ($segments->isEmpty()) {
@@ -36,8 +38,8 @@ foreach ($segments as $segment) {
 }
 
 $singleSpeakerName = count($uniqueSpeakers) === 1 ? $uniqueSpeakers[0] : '';
-$hideRepeatedSingleSpeaker = $singleSpeakerName !== '' && $repeatSpeakerPerSegment === false;
-$segmentIndex = 0;
+$hideRepeatedSpeakers = $hideRepeatedSpeakersUntilChange === true;
+$previousSpeaker = null;
 ?>
 <details class="tw-transcript" <?= $isOpen ? 'open' : '' ?> aria-labelledby="<?= $headline !== ''
    ? esc($block->id(), 'attr') . '-headline'
@@ -71,11 +73,15 @@ $segmentIndex = 0;
           continue;
         }
 
-        $segmentIndex++;
         $labelSpeaker = $speaker !== '' ? $speaker : $singleSpeakerName;
         $showSpeakerInSegment = $speaker !== '';
-        if ($hideRepeatedSingleSpeaker) {
-          $showSpeakerInSegment = $speaker !== '' && $segmentIndex === 1;
+
+        if ($hideRepeatedSpeakers && $speaker !== '' && $speaker === $previousSpeaker) {
+          $showSpeakerInSegment = false;
+        }
+
+        if ($speaker !== '') {
+          $previousSpeaker = $speaker;
         }
 
         $articleAriaLabel = '';
