@@ -32,7 +32,7 @@
   },
   "homepage": "https://github.com/macx/kirby-tw-transcript#readme",
   "devDependencies": {
-    "esbuild": "^0.21.5",
+    "esbuild": "^0.25.0",
     "release-it": "^20.0.1",
     "typescript": "^5.4.5"
   }
