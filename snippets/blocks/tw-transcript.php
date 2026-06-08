@@ -42,8 +42,8 @@ $hideRepeatedSpeakers = $hideRepeatedSpeakersUntilChange === true;
 $previousSpeaker = null;
 ?>
 <details class="tw-transcript" <?= $isOpen ? 'open' : '' ?> aria-labelledby="<?= $headline !== ''
-   ? esc($block->id(), 'attr') . '-headline'
-   : esc($block->id(), 'attr') . '-segments' ?>">
+                                                                                ? esc($block->id(), 'attr') . '-headline'
+                                                                                : esc($block->id(), 'attr') . '-segments' ?>">
   <summary>
     <?php if ($headline !== ''): ?>
       <h2 id="<?= esc($block->id(), 'attr') ?>-headline">
@@ -56,12 +56,12 @@ $previousSpeaker = null;
     <?php endif; ?>
   </summary>
 
-  <div class="wrapper">
+  <div class="twt-wrapper">
     <?php if ($intro !== ''): ?>
-      <div class="intro"><?= $block->intro()->kt() ?></div>
+      <div class="twt-intro"><?= $block->intro()->kt() ?></div>
     <?php endif; ?>
 
-    <ol class="segments" id="<?= esc($block->id(), 'attr') ?>-segments">
+    <ol class="twt-segments" id="<?= esc($block->id(), 'attr') ?>-segments">
       <?php foreach ($segments as $segment): ?>
         <?php
         $speaker = trim((string) $segment->speaker()->value());
@@ -89,37 +89,36 @@ $previousSpeaker = null;
           $articleAriaLabel = 'Speaker: ' . $labelSpeaker;
         }
         ?>
-        <li class="segment">
+        <li class="twt-segment">
           <article<?= $articleAriaLabel !== ''
-            ? ' aria-label="' . esc($articleAriaLabel, 'attr') . '"'
-            : '' ?>>
+                    ? ' aria-label="' . esc($articleAriaLabel, 'attr') . '"'
+                    : '' ?>>
             <?php if ($showSpeakerInSegment || $timestamp !== ''): ?>
-              <header class="meta">
+              <header class="twt-meta">
                 <?php if ($timestamp !== ''): ?>
                   <button
                     type="button"
-                    class="timestamp"
+                    class="twt-timestamp"
                     data-timestamp="<?= $timestampMs ?>"
                     aria-label="Jump to <?= $labelSpeaker !== ''
-                      ? esc($labelSpeaker . ' at ' . $timestamp, 'attr')
-                      : esc($timestamp, 'attr') ?>"
-                  >
-                    <span class="icon" aria-hidden="true"></span>
-                    <span class="time"><?= esc($timestamp) ?></span>
+                                          ? esc($labelSpeaker . ' at ' . $timestamp, 'attr')
+                                          : esc($timestamp, 'attr') ?>">
+                    <span class="twt-icon" aria-hidden="true"></span>
+                    <span class="twt-time"><?= esc($timestamp) ?></span>
                   </button>
                 <?php endif; ?>
 
                 <?php if ($showSpeakerInSegment): ?>
-                  <span class="speaker"><?= esc($speaker) ?></span>
+                  <span class="twt-speaker"><?= esc($speaker) ?></span>
                 <?php endif; ?>
 
               </header>
             <?php endif; ?>
 
             <?php if ($text !== ''): ?>
-              <div class="content"><?= $segment->text()->kt() ?></div>
+              <div class="twt-content"><?= $segment->text()->kt() ?></div>
             <?php endif; ?>
-          </article>
+            </article>
         </li>
       <?php endforeach; ?>
     </ol>

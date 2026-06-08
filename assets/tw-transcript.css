@@ -1,39 +1,51 @@
 /* Frontend styles for .tw-transcript component */
 @layer plugins {
   :where(:root) {
-    --tw-transcript-accent: light-dark(hsl(130 60% 30%), hsl(130 60% 70%));
-    --tw-transcript-on-accent: light-dark(hsl(0 0% 100%), hsl(0 0% 0%));
-    --tw-transcript-speaker-color: light-dark(hsl(260 60% 50%), hsl(260 60% 70%));
-    --tw-transcript-text-muted: light-dark(hsl(0 0% 40%), hsl(0 0% 70%));
-    --tw-transcript-border-color: light-dark(hsl(0 0% 0% / 0.12), hsl(0 0% 100% / 0.12));
-    --tw-transcript-line-color: light-dark(hsl(0 0% 0% / 0.12), hsl(0 0% 100% / 0.12));
-    --tw-transcript-bg-color: light-dark(hsl(56 100% 91%), hsl(0 0% 13%));
-    --tw-transcript-border-radius: 0.5rem;
-    --tw-transcript-spacing-block: 3rem;
-    --tw-transcript-spacing-gap: 1.5rem;
-    --tw-transcript-spacing-sm: 1.25rem;
-    --tw-transcript-scroll-offset: 5rem;
-    --tw-transcript-font-size-sm: 1rem;
-    --tw-transcript-font-size-xs: 0.875rem;
-    --tw-transcript-font-weight-medium: 500;
-    --tw-transcript-font-weight-bold: 600;
-    --tw-transcript-transition: 90ms ease-out;
+    /* Color Palette */
+    --twt-color-accent: light-dark(hsl(130 60% 30%), hsl(130 60% 70%));
+    --twt-color-on-accent: light-dark(hsl(0 0% 100%), hsl(0 0% 0%));
+    --twt-color-speaker: light-dark(hsl(260 60% 50%), hsl(260 60% 70%));
+    --twt-color-text-muted: light-dark(hsl(0 0% 40%), hsl(0 0% 70%));
+    --twt-color-border: light-dark(
+      color-mix(in srgb, hsl(0 0% 0%) 12%, var(--twt-color-bg)),
+      color-mix(in srgb, hsl(0 0% 100%) 12%, var(--twt-color-bg))
+    );
+    --twt-color-timeline: light-dark(
+      color-mix(in srgb, hsl(0 0% 0%) 12%, var(--twt-color-bg)),
+      color-mix(in srgb, hsl(0 0% 100%) 12%, var(--twt-color-bg))
+    );
+    --twt-color-bg: light-dark(hsl(56 100% 91%), hsl(0 0% 13%));
+
+    /* Layout & Geometry */
+    --twt-border-radius: 0.5rem;
+    --twt-spacing-block: 3rem;
+    --twt-spacing-gap: 1.5rem;
+    --twt-scroll-offset: 5rem;
+
+    /* Typography */
+    --twt-font-size-text: 1rem;
+    --twt-font-size-meta: 0.875rem;
+    --twt-font-weight-medium: 500;
+    --twt-font-weight-bold: 600;
+
+    /* Motion */
+    --twt-transition: 90ms ease-out;
   }
 
   @scope (:where(.tw-transcript)) {
     :scope {
-      margin-block: var(--tw-transcript-spacing-block);
+      margin-block: var(--twt-spacing-block);
 
-      border: 1px solid var(--tw-transcript-border-color);
-      border-radius: var(--tw-transcript-border-radius);
-      background-color: var(--tw-transcript-bg-color);
+      border: 1px solid var(--twt-color-border);
+      border-radius: var(--twt-border-radius);
+      background-color: var(--twt-color-bg);
 
       & > summary {
         cursor: pointer;
-        padding: var(--tw-transcript-spacing-gap);
-        font-weight: var(--tw-transcript-font-weight-bold);
-        border-radius: calc(var(--tw-transcript-border-radius) - 1px);
-        transition: background-color var(--tw-transcript-transition);
+        padding: var(--twt-spacing-gap);
+        font-weight: var(--twt-font-weight-bold);
+        border-radius: calc(var(--twt-border-radius) - 1px);
+        transition: background-color var(--twt-transition);
 
         h2 {
           margin-block: 0;
@@ -46,14 +58,14 @@
         }
 
         &:focus-visible {
-          outline: 2px solid var(--tw-transcript-accent);
+          outline: 2px solid var(--twt-color-accent);
           outline-offset: -2px;
-          background-color: color-mix(in srgb, var(--tw-transcript-accent) 5%, transparent);
+          background-color: color-mix(in srgb, var(--twt-color-accent) 5%, transparent);
         }
       }
 
-      .wrapper {
-        padding: 0 var(--tw-transcript-spacing-gap) var(--tw-transcript-spacing-gap) var(--tw-transcript-spacing-gap);
+      .twt-wrapper {
+        padding: 0 var(--twt-spacing-gap) var(--twt-spacing-gap) var(--twt-spacing-gap);
       }
 
       h2 {
@@ -61,25 +73,25 @@
         margin-block: 0;
       }
 
-      .intro {
-        color: var(--tw-transcript-text-muted);
-        margin-block-end: var(--tw-transcript-spacing-gap);
+      .twt-intro {
+        color: var(--twt-color-text-muted);
+        margin-block-end: var(--twt-spacing-gap);
       }
 
-      .segments {
+      .twt-segments {
         list-style: none;
         padding: 0;
         margin: 0;
         display: grid;
-        padding-inline-start: var(--tw-transcript-line-start-offset, 0);
-        gap: var(--tw-transcript-spacing-gap);
+        padding-inline-start: var(--twt-line-start-offset, 0);
       }
 
-      .segment {
+      .twt-segment {
         margin: 0;
-        scroll-margin-top: var(--tw-transcript-scroll-offset);
+        scroll-margin-top: var(--twt-scroll-offset);
         position: relative;
         padding-inline-start: 2.5rem;
+        padding-block-end: var(--twt-spacing-gap);
         anchor-name: --segment-item;
         anchor-scope: --segment-meta;
 
@@ -88,35 +100,67 @@
           display: block;
           position: absolute;
           z-index: 1;
-          background-color: var(--tw-transcript-line-color);
+          background-color: var(--twt-color-timeline);
           width: 2px;
           inset-inline-start: 1rem;
           inset-block-start: anchor(--segment-meta top);
-          inset-block-end: calc(0px - var(--tw-transcript-spacing-gap) - 2px);
+          inset-block-end: -2px;
+          transition: background-color 150ms ease-out;
         }
 
         &::after {
           content: '';
           display: block;
-          border: 2px solid var(--tw-transcript-line-color);
+          border: 2px solid var(--twt-color-timeline);
           border-right-color: transparent;
           border-top-color: transparent;
-          border-bottom-left-radius: 12px;
+          border-bottom-left-radius: 16px;
           position: absolute;
           z-index: 1;
           inset-inline-start: 1rem;
-          width: 1.15rem;
+          width: 1.25em;
 
           inset-block-end: anchor(--segment-meta 50%);
-          inset-block-start: 0;
+          inset-block-start: calc(0px - var(--twt-spacing-gap));
+          transition: border-color 150ms ease-out;
         }
 
-        &:last-child::before {
-          display: none;
+        /* Highlight preceding segments completely (both incoming curve and outgoing line) for hover or active play state */
+        &:has(~ .twt-segment:hover),
+        &:has(~ .twt-segment:has(.twt-timestamp[aria-current="true"])),
+        &:has(~ .twt-segment:has(.twt-timestamp[data-player-active="1"])) {
+          &::before {
+            background-color: currentColor;
+            transition-duration: 40ms;
+          }
+          &::after {
+            border-left-color: currentColor;
+            border-bottom-color: currentColor;
+            transition-duration: 40ms;
+          }
+        }
+
+        /* Highlight only the incoming curve of the hovered or active segment itself, not the outgoing line */
+        &:hover,
+        &:has(.twt-timestamp[aria-current="true"]),
+        &:has(.twt-timestamp[data-player-active="1"]) {
+          &::after {
+            border-left-color: currentColor;
+            border-bottom-color: currentColor;
+            transition-duration: 40ms;
+          }
+        }
+
+        &:last-child {
+          padding-block-end: 0;
+
+          &::before {
+            display: none;
+          }
         }
 
         &:first-child {
-          .meta {
+          .twt-meta {
             margin-inline-start: -2.55rem;
           }
 
@@ -130,7 +174,7 @@
         }
       }
 
-      .meta {
+      .twt-meta {
         anchor-name: --segment-meta;
         display: flex;
         flex-wrap: wrap;
@@ -139,18 +183,18 @@
         margin-block-end: 0.45rem;
       }
 
-      .speaker {
-        font-weight: var(--tw-transcript-font-weight-bold);
-        color: var(--tw-transcript-speaker-color);
+      .twt-speaker {
+        font-weight: var(--twt-font-weight-bold);
+        color: var(--twt-color-speaker);
       }
 
-      .timestamp {
-        --tw-transcript-timestamp-icon-bg: var(--tw-transcript-accent);
-        --tw-transcript-timestamp-icon-fg: var(--tw-transcript-on-accent);
+      .twt-timestamp {
+        --twt-timestamp-icon-bg: var(--twt-color-accent);
+        --twt-timestamp-icon-fg: var(--twt-color-on-accent);
 
         appearance: none;
-        background: color-mix(in srgb, var(--tw-transcript-accent) 10%, transparent);
-        border: 1px solid color-mix(in srgb, var(--tw-transcript-accent) 35%, var(--tw-transcript-border-color));
+        background: color-mix(in srgb, var(--twt-color-accent) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--twt-color-accent) 35%, var(--twt-color-border));
         border-radius: 999px;
         padding-block: 0.2rem;
         padding-inline: 0.52rem 0.72rem;
@@ -158,30 +202,30 @@
         align-items: center;
         gap: 0.42rem;
         cursor: pointer;
-        color: var(--tw-transcript-accent);
-        font-size: var(--tw-transcript-font-size-xs);
-        font-weight: var(--tw-transcript-font-weight-medium);
+        color: var(--twt-color-accent);
+        font-size: var(--twt-font-size-meta);
+        font-weight: var(--twt-font-weight-medium);
         font-family: inherit;
         white-space: nowrap;
         transition:
-          background-color var(--tw-transcript-transition),
-          border-color var(--tw-transcript-transition),
-          color var(--tw-transcript-transition),
-          box-shadow var(--tw-transcript-transition),
-          transform var(--tw-transcript-transition);
+          background-color var(--twt-transition),
+          border-color var(--twt-transition),
+          color var(--twt-transition),
+          box-shadow var(--twt-transition),
+          transform var(--twt-transition);
 
-        .icon {
+        .twt-icon {
           flex: 0 0 auto;
           width: 0.92rem;
           height: 0.92rem;
           border-radius: 50%;
-          background: var(--tw-transcript-timestamp-icon-bg);
+          background: var(--twt-timestamp-icon-bg);
           position: relative;
           opacity: 0.96;
           transition:
-            background-color var(--tw-transcript-transition),
-            opacity var(--tw-transcript-transition),
-            transform var(--tw-transcript-transition);
+            background-color var(--twt-transition),
+            opacity var(--twt-transition),
+            transform var(--twt-transition);
 
           &::before {
             content: '';
@@ -192,23 +236,23 @@
             height: 0;
             border-style: solid;
             border-width: 0.24rem 0 0.24rem 0.38rem;
-            border-color: transparent transparent transparent var(--tw-transcript-timestamp-icon-fg);
+            border-color: transparent transparent transparent var(--twt-timestamp-icon-fg);
             transform: translateY(-50%);
             transition:
-              border-left-color var(--tw-transcript-transition),
-              transform var(--tw-transcript-transition),
-              opacity var(--tw-transcript-transition);
+              border-left-color var(--twt-transition),
+              transform var(--twt-transition),
+              opacity var(--twt-transition);
           }
         }
 
         &:hover,
         &:focus-visible {
-          background: color-mix(in srgb, var(--tw-transcript-accent) 18%, transparent);
-          border-color: var(--tw-transcript-accent);
-          box-shadow: 0 0 0 0.24rem color-mix(in srgb, var(--tw-transcript-accent) 18%, transparent);
+          background: color-mix(in srgb, var(--twt-color-accent) 18%, transparent);
+          border-color: var(--twt-color-accent);
+          box-shadow: 0 0 0 0.24rem color-mix(in srgb, var(--twt-color-accent) 18%, transparent);
           transform: translateY(-1px);
 
-          .icon {
+          .twt-icon {
             opacity: 1;
 
             &::before {
@@ -223,28 +267,30 @@
 
         &[data-player-pending='1'] {
           border-style: dashed;
-          color: color-mix(in srgb, var(--tw-transcript-accent) 78%, var(--tw-transcript-text-muted));
+          color: color-mix(in srgb, var(--twt-color-accent) 78%, var(--twt-color-text-muted));
           opacity: 0.7;
         }
 
         &[data-player-active='1'],
         &[aria-current='true'] {
-          --tw-transcript-timestamp-icon-bg: var(--tw-transcript-on-accent);
-          --tw-transcript-timestamp-icon-fg: var(--tw-transcript-accent);
+          --twt-timestamp-icon-bg: var(--twt-color-on-accent);
+          --twt-timestamp-icon-fg: var(--twt-color-accent);
 
-          background: var(--tw-transcript-accent);
-          border-color: var(--tw-transcript-accent);
-          box-shadow: 0 0 0 0.24rem color-mix(in srgb, var(--tw-transcript-accent) 24%, transparent);
-          color: var(--tw-transcript-on-accent);
-          font-weight: var(--tw-transcript-font-weight-bold);
+          background: var(--twt-color-accent);
+          border-color: var(--twt-color-accent);
+          box-shadow: 0 0 0 0.24rem color-mix(in srgb, var(--twt-color-accent) 24%, transparent);
+          color: var(--twt-color-on-accent);
+          font-weight: var(--twt-font-weight-bold);
 
-          .icon {
+          .twt-icon {
             opacity: 1;
           }
         }
       }
 
-      .content {
+      .twt-content {
+        font-size: var(--twt-font-size-text);
+
         p:last-child {
           margin-block-end: 0 !important;
         }
