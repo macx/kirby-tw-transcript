@@ -91,7 +91,7 @@ const twTranscriptPageMeta = (page) => {
   const parts = [];
 
   if (Number.isInteger(seasonNumber) && seasonNumber > 0) {
-    parts.push(`S${seasonNumber}`);
+    parts.push(`P${seasonNumber}`);
   }
 
   if (Number.isInteger(episodeNumber) && episodeNumber > 0) {

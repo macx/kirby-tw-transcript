@@ -6,7 +6,7 @@ return [
   'tw.transcript.block.field.headline' => 'Überschrift',
   'tw.transcript.block.field.intro' => 'Einleitung',
   'tw.transcript.block.field.repeatSpeaker' => 'Wiederholende Sprecher ausblenden',
-  'tw.transcript.block.field.initialState' => 'Details-Element',
+  'tw.transcript.block.field.initialState' => 'Anzeige beim Laden',
   'tw.transcript.block.field.initialState.closed' => 'Zugeklappt',
   'tw.transcript.block.field.initialState.open' => 'Aufgeklappt',
   'tw.transcript.block.field.segments' => 'Abschnitte',
@@ -29,7 +29,7 @@ return [
   'tw.transcript.info.episodePicker' =>
     'Wähle hier die Zielseite für den Import. Die Liste berücksichtigt die in den Einstellungen gewählten Suchwurzeln.',
   'tw.transcript.info.settings' =>
-    'Lege hier fest, unter welchen Seiten nach Zielseiten gesucht werden soll. Du kannst Staffel-Container oder einzelne Zielseiten auswählen. Ohne Auswahl durchsucht das Plugin alle veröffentlichten Seiten.',
+    'Lege hier fest, unter welchen Seiten nach Zielseiten gesucht werden soll. Du kannst Phasen-Container oder einzelne Zielseiten auswählen. Ohne Auswahl durchsucht das Plugin alle veröffentlichten Seiten.',
   'tw.transcript.info.settingsPodcaster' =>
     'Die Suchwurzeln werden automatisch aus Podcaster gelesen, genauer aus den Source Pages deiner Podcaster-Feeds. Änderungen nimmst du daher direkt im Podcaster-Feed vor.',
   'tw.transcript.info.settingsField' =>
@@ -47,7 +47,7 @@ return [
   'tw.transcript.placeholder.transcript' => "Speaker\n00:48\nText...",
   'tw.transcript.placeholder.search' => 'Titel, ID oder Nummer',
   'tw.transcript.placeholder.episodePicker' => 'Zielseite suchen',
-  'tw.transcript.placeholder.settingsSearch' => 'Seite oder Staffel suchen',
+  'tw.transcript.placeholder.settingsSearch' => 'Seite oder Phase suchen',
   'tw.transcript.message.fileLoaded' => 'Geladene Datei: {{ fileName }}',
   'tw.transcript.message.previewEmpty' => 'Noch keine Vorschau vorhanden.',
   'tw.transcript.message.previewMore' => '+ {{ count }} weitere Abschnitte',
@@ -82,9 +82,9 @@ return [
   'tw.transcript.preview.speakers' => '{{ count }} Sprecher',
   'tw.transcript.preview.duration' => 'Länge: {{ duration }}',
   'tw.transcript.preview.repeat' => 'Wiederholende Sprecher ausblenden',
-  'tw.transcript.preview.isopen' => 'Details-Element: {{ value }}',
-  'tw.transcript.preview.isopen.yes' => 'offen',
-  'tw.transcript.preview.isopen.no' => 'geschlossen',
+  'tw.transcript.preview.isopen' => 'Anzeige beim Laden: {{ value }}',
+  'tw.transcript.preview.isopen.yes' => 'Aufgeklappt',
+  'tw.transcript.preview.isopen.no' => 'Zugeklappt',
   'tw.transcript.preview.repeat.yes' => 'Ja',
   'tw.transcript.preview.repeat.no' => 'Nein',
   'tw.transcript.speaker.unknown' => 'Ohne Sprecher',

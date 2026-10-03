@@ -309,6 +309,11 @@ const getIframeThemeStyle = (mode: 'light' | 'dark'): string => {
     [data-test='show-title-link'] {
       color: ${contrast} !important;
     }
+
+    [data-test='poster'] .image {
+      outline: 1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.18)'};
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, ${mode === 'dark' ? '0.4' : '0.15'});
+    }
   `
 }
 

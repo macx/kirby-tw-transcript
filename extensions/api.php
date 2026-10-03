@@ -171,9 +171,9 @@ $targetPageData = static function ($page) use ($pageSummary): array {
   $parentSlug = (string) $page->parent()->slug();
   $seasonNumber = null;
   $seasonHaystack = $pageId . ' ' . $parentSlug;
-  if (preg_match('/(?:^|[\/_\-\s])s0*(\d+)(?:$|[\/_\-\s])/i', $seasonHaystack, $seasonMatch) === 1) {
+  if (preg_match('/(?:^|[\/_\-\s])[sp]0*(\d+)(?:$|[\/_\-\s])/i', $seasonHaystack, $seasonMatch) === 1) {
     $seasonNumber = (int) $seasonMatch[1];
-  } elseif (preg_match('/staffel[\-_\s]*0*(\d+)/i', $seasonHaystack, $seasonMatch) === 1) {
+  } elseif (preg_match('/(?:staffel|phase)[\-_\s]*0*(\d+)/i', $seasonHaystack, $seasonMatch) === 1) {
     $seasonNumber = (int) $seasonMatch[1];
   }
 
@@ -601,7 +601,9 @@ $insertAction = function () {
     return ['status' => 'error', 'message' => 'Episode not found'];
   }
 
-  // Build the new transcript block value
+  // Build the new transcript block value. initialState (open/closed) keeps
+  // the blueprint default and stays freely editable in the Panel afterwards
+  // — editors choose it per episode, it's not decided automatically here.
   $newBlock = [
     'type' => 'tw-transcript',
     'id' => \Kirby\Toolkit\Str::uuid(),
@@ -627,7 +629,8 @@ $insertAction = function () {
       $blocks = [];
     }
 
-    $blocks[] = $newBlock;
+    // Transcript goes first so it isn't buried below existing show notes.
+    array_unshift($blocks, $newBlock);
     $content['blocks'] = json_encode($blocks);
 
     $changes->save($content, $language);
