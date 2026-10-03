@@ -4,6 +4,18 @@ All notable changes to the Tw Podcast Transcript plugin will be documented in th
 
 ## [Unreleased]
 
+## [0.10.0-beta.4] - 2026-10-03
+
+### Changed
+
+- Podlove `embed.js` is loaded on demand when a player comes near the viewport; its URL is read from `data-podlove-embed-src` (or an existing `<script data-podlove-embed>`). Removed the hard-coded `cdn.podlove.org` fallback (no third-party request).
+- Import places the transcript block first, before existing show notes.
+- Season detection also accepts `p`/`phase` prefixes; season label in the Panel uses `P`, German wording „Phase“.
+- „Details-Element“ setting renamed to „Anzeige beim Laden“ (Aufgeklappt/Zugeklappt).
+- Player poster image gets a subtle outline and shadow.
+
+## [0.10.0-beta.3]
+
 ### Added
 
 - Support for ElevenLabs JSON transcript imports using segments/start_time/speaker/text.
