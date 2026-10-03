@@ -45,7 +45,6 @@ type PodloveWindow = Window & {
 }
 
 const PODLOVE_SCRIPT_SELECTOR = 'script[data-podlove-embed]'
-const PODLOVE_SCRIPT_URL = 'https://cdn.podlove.org/web-player/5.x/embed.js'
 const IFRAME_THEME_STYLE_ID = 'twz-podlove-theme'
 const REQUEST_PLAYTIME = 'PLAYER_REQUEST_PLAYTIME'
 const REQUEST_PLAY = 'PLAYER_REQUEST_PLAY'
@@ -227,7 +226,14 @@ const applyThemeTokensFromCss = (config: unknown): unknown => {
   return podloveConfig
 }
 
-const loadPodloveScript = (win: PodloveWindow): Promise<void> => {
+/**
+ * Loads the Podlove Web Player embed script on demand.
+ *
+ * The script URL comes from `data-podlove-embed-src` on the player host element
+ * (self-hosted player, no third-party request). An already present
+ * `<script data-podlove-embed>` is reused. There is intentionally no CDN fallback.
+ */
+const loadPodloveScript = (win: PodloveWindow, embedSrc?: string | null): Promise<void> => {
   if (win.podlovePlayer) {
     return Promise.resolve()
   }
@@ -241,12 +247,22 @@ const loadPodloveScript = (win: PodloveWindow): Promise<void> => {
     return state.scriptPromise
   }
 
+  const existingScript = document.querySelector<HTMLScriptElement>(PODLOVE_SCRIPT_SELECTOR)
+  const src = embedSrc?.trim() ?? ''
+  if (!existingScript && src === '') {
+    return Promise.reject(
+      new Error(
+        'Podlove embed.js URL missing: set data-podlove-embed-src on the player element or include <script data-podlove-embed>.'
+      )
+    )
+  }
+
   state.scriptPromise = new Promise<void>((resolve, reject) => {
-    let script = document.querySelector<HTMLScriptElement>(PODLOVE_SCRIPT_SELECTOR)
+    let script = existingScript
 
     if (!script) {
       script = document.createElement('script')
-      script.src = PODLOVE_SCRIPT_URL
+      script.src = src
       script.dataset.podloveEmbed = '1'
       document.head.appendChild(script)
     }
@@ -929,7 +945,7 @@ const mountPlayer = (payload: PodlovePayload): Promise<PodloveStore> | null => {
     return win.__twzPodloveState?.stores.get(element) ?? null
   }
 
-  const storePromise = loadPodloveScript(win)
+  const storePromise = loadPodloveScript(win, element.dataset.podloveEmbedSrc)
     .then(() => {
       if (!win.podlovePlayer || element.dataset.podloveMounted === '1') {
         return win.__twzPodloveState?.stores.get(element) ?? payload.storePromise ?? null
@@ -1002,8 +1018,9 @@ const mountPlayer = (payload: PodlovePayload): Promise<PodloveStore> | null => {
       applyIframeTheme(element, getActiveColorMode())
       return mountedStorePromise
     })
-    .catch(() => {
-      // Keep the page stable if the external player script cannot be loaded.
+    .catch((error: unknown) => {
+      // Keep the page stable if the player script cannot be loaded.
+      console.warn('[tw-transcript]', error)
       return Promise.reject(new Error('Podlove player mount failed'))
     })
 

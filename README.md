@@ -124,6 +124,24 @@ import '../site/plugins/kirby-tw-transcript/assets/tw-transcript.css';
 initPodlovePlayers();
 ```
 
+### Player markup and the Podlove embed script
+
+`initPodlovePlayers()` mounts every element with `data-podlove-player` once it comes near the viewport. The Podlove Web Player script (`embed.js`) is loaded on demand at that moment — not on page load.
+
+The plugin has **no CDN fallback**. Tell it where your (self-hosted) `embed.js` lives via `data-podlove-embed-src` on the player element:
+
+```html
+<div
+  id="podlove-player-1"
+  data-podlove-player
+  data-podlove-embed-src="/assets/podlove/web-player/embed.js"
+  data-podlove-config="…"
+  data-podlove-episode="…"
+></div>
+```
+
+Alternatively include `<script data-podlove-embed src="…/embed.js"></script>` yourself; an existing script tag is reused. Without either, the player is not mounted and a warning is logged to the console.
+
 ## Development
 
 This plugin uses TypeScript for its frontend synchronization logic.

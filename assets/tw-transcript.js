@@ -1,6 +1,5 @@
 // src/podlove-player.ts
 var PODLOVE_SCRIPT_SELECTOR = "script[data-podlove-embed]";
-var PODLOVE_SCRIPT_URL = "https://cdn.podlove.org/web-player/5.x/embed.js";
 var IFRAME_THEME_STYLE_ID = "twz-podlove-theme";
 var REQUEST_PLAYTIME = "PLAYER_REQUEST_PLAYTIME";
 var REQUEST_PLAY = "PLAYER_REQUEST_PLAY";
@@ -148,7 +147,7 @@ var applyThemeTokensFromCss = (config) => {
   };
   return podloveConfig;
 };
-var loadPodloveScript = (win) => {
+var loadPodloveScript = (win, embedSrc) => {
   if (win.podlovePlayer) {
     return Promise.resolve();
   }
@@ -159,11 +158,20 @@ var loadPodloveScript = (win) => {
   if (state.scriptPromise) {
     return state.scriptPromise;
   }
+  const existingScript = document.querySelector(PODLOVE_SCRIPT_SELECTOR);
+  const src = embedSrc?.trim() ?? "";
+  if (!existingScript && src === "") {
+    return Promise.reject(
+      new Error(
+        "Podlove embed.js URL missing: set data-podlove-embed-src on the player element or include <script data-podlove-embed>."
+      )
+    );
+  }
   state.scriptPromise = new Promise((resolve, reject) => {
-    let script = document.querySelector(PODLOVE_SCRIPT_SELECTOR);
+    let script = existingScript;
     if (!script) {
       script = document.createElement("script");
-      script.src = PODLOVE_SCRIPT_URL;
+      script.src = src;
       script.dataset.podloveEmbed = "1";
       document.head.appendChild(script);
     }
@@ -220,6 +228,11 @@ var getIframeThemeStyle = (mode) => {
 
     [data-test='show-title-link'] {
       color: ${contrast} !important;
+    }
+
+    [data-test='poster'] .image {
+      outline: 1px solid ${mode === "dark" ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.18)"};
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, ${mode === "dark" ? "0.4" : "0.15"});
     }
   `;
 };
@@ -680,7 +693,7 @@ var mountPlayer = (payload) => {
   if (element.dataset.podloveMounted === "1") {
     return win.__twzPodloveState?.stores.get(element) ?? null;
   }
-  const storePromise = loadPodloveScript(win).then(() => {
+  const storePromise = loadPodloveScript(win, element.dataset.podloveEmbedSrc).then(() => {
     if (!win.podlovePlayer || element.dataset.podloveMounted === "1") {
       return win.__twzPodloveState?.stores.get(element) ?? payload.storePromise ?? null;
     }
@@ -733,7 +746,8 @@ var mountPlayer = (payload) => {
     element.dataset.podloveMounted = "1";
     applyIframeTheme(element, getActiveColorMode());
     return mountedStorePromise;
-  }).catch(() => {
+  }).catch((error) => {
+    console.warn("[tw-transcript]", error);
     return Promise.reject(new Error("Podlove player mount failed"));
   });
   payload.storePromise = storePromise;
